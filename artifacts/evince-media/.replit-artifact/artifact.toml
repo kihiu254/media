@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Evince Media"
+version = "1.0.0"
+id = "artifacts/evince-media"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26248
+
+[services.development]
+run = "pnpm --filter @workspace/evince-media run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/evince-media", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/evince-media/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26248"
+BASE_PATH = "/"
